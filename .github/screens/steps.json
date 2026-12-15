@@ -26,6 +26,9 @@
       "wait": 2500
     },
     {
+      "wait": 1500
+    },
+    {
       "goto": "/admin"
     },
     {
@@ -68,7 +71,7 @@
       "wait": 1500
     },
     {
-      "eval": "location.href=[...document.querySelectorAll('a')].find(a=>/\\/admin\\/posts\\/\\d+/.test(a.getAttribute('href'))).href"
+      "eval": "location.href=[...document.querySelectorAll('a')].find(a=>/\\/admin\\/posts\\/[0-9a-f-]+$/.test(a.getAttribute('href'))).href"
     },
     {
       "wait": 2000
