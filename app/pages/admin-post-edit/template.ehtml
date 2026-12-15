@@ -18,7 +18,7 @@ import { Audience } from "#app/shared/services/subscribers";
 import { errorMessage, formatDate } from "#app/shared/format";
 import { Alert } from "@elements/ui/alert";
 import { AlertDialog, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@elements/ui/alert-dialog";
-import { Button } from "@elements/ui/button";
+import { Button, ButtonLink } from "@elements/ui/button";
 import { DatePicker } from "@elements/ui/date-picker";
 import { Field, FieldLabel, FieldContent, FieldTitle, FieldDescription, FieldSet, FieldLegend } from "@elements/ui/field";
 import { Input } from "@elements/ui/input";
@@ -187,7 +187,7 @@ function today(): string {
             <h1>{post ? "Edit post" : "New post"}</h1>
           </div>
           <div class="cluster">
-            <Button e:if={post?.sentAt} variant="ghost" href={`/p/${post?.slug}`}>View on the site</Button>
+            <ButtonLink e:if={post?.sentAt} variant="ghost" href={`/p/${post?.slug}`}>View on the site</ButtonLink>
             <Button type="submit" variant="primary" loading={state.busy}>{saveLabel(post, state)}</Button>
           </div>
         </div>
@@ -202,11 +202,11 @@ function today(): string {
         <div class="meta-fields">
           <Field label="Title" required>
             <Input value={state.title} oninput={() => onTitle(state)} placeholder="A letter about…"
-                   attrs={{ id: "title" }} />
+                   id="title" />
           </Field>
           <Field label="Address" description={`/p/${state.slug || "…"}`} required>
             <Input value={state.slug} oninput={() => state.slugTouched = true} placeholder="a-letter-about"
-                   attrs={{ id: "slug", autocapitalize: "none", spellcheck: "false" }} />
+                   id="slug" autocapitalize="none" spellcheck="false" />
           </Field>
         </div>
 
@@ -216,7 +216,7 @@ function today(): string {
               <label for="body">Markdown</label>
               <span>{state.body.trim() ? state.body.trim().split(/\s+/).length : 0} words</span>
             </div>
-            <Textarea value={state.body} class="source" autosize={false} attrs={{ id: "body", spellcheck: "true" }} />
+            <Textarea value={state.body} class="source" autosize={false} id="body" spellcheck="true" />
           </div>
 
           <div class="stack is-sm">
@@ -238,7 +238,7 @@ function today(): string {
 
         <FieldSet disabled={!!post?.sentAt}>
           <FieldLegend>Who can read it</FieldLegend>
-          <RadioGroup value={state.access} name="access" class="choices" attrs={{ "aria-label": "Who can read it" }}>
+          <RadioGroup value={state.access} name="access" class="choices" aria-label="Who can read it">
             <FieldLabel>
               <Field orientation="horizontal" reserveError={false}>
                 <RadioGroupItem value="free" />
@@ -262,7 +262,7 @@ function today(): string {
 
         <FieldSet e:if={!post?.sentAt}>
           <FieldLegend>When</FieldLegend>
-          <RadioGroup value={state.mode} name="mode" class="choices" attrs={{ "aria-label": "When" }}>
+          <RadioGroup value={state.mode} name="mode" class="choices" aria-label="When">
             <FieldLabel>
               <Field orientation="horizontal" reserveError={false}>
                 <RadioGroupItem value="draft" />

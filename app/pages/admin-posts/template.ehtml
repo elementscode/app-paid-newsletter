@@ -6,7 +6,7 @@ import { AdminNav } from "#app/shared/templates/admin-nav";
 import { Access } from "#app/shared/services/posts";
 import { formatShortDate } from "#app/shared/format";
 import { Badge } from "@elements/ui/badge";
-import { Button } from "@elements/ui/button";
+import { ButtonLink } from "@elements/ui/button";
 import { Empty, EmptyContent } from "@elements/ui/empty";
 import { Table, TableHead, TableCell } from "@elements/ui/table";
 import { Toast } from "@elements/ui/toast";
@@ -54,7 +54,7 @@ function whenLabel(p: PostListRow): string {
             <p class="eyebrow">Writer</p>
             <h1>{config.newsletter.name}</h1>
           </div>
-          <Button variant="primary" href="/admin/posts/new">New post</Button>
+          <ButtonLink variant="primary" href="/admin/posts/new">New post</ButtonLink>
         </div>
 
         <AdminNav active="posts" />
@@ -94,7 +94,7 @@ function whenLabel(p: PostListRow): string {
 
         <Empty e:else title="No posts yet" variant="outline">
           <EmptyContent>
-            <Button variant="primary" href="/admin/posts/new">Write the first one</Button>
+            <ButtonLink variant="primary" href="/admin/posts/new">Write the first one</ButtonLink>
           </EmptyContent>
         </Empty>
       </div>

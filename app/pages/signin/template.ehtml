@@ -85,7 +85,7 @@ function fillDemo(form: WriterForm) {
                        name="email"
                        value={reader.email}
                        placeholder="you@example.com"
-                       attrs={{ id: "reader-email", autocomplete: "email", autocapitalize: "none", spellcheck: "false" }} />
+                       id="reader-email" autocomplete="email" autocapitalize="none" spellcheck="false" />
               </Field>
               <div>
                 <Button type="submit" variant="primary">Email me a sign-in link</Button>
@@ -122,13 +122,13 @@ function fillDemo(form: WriterForm) {
                 <Input type="email"
                        name="email"
                        value={writer.email}
-                       attrs={{ id: "writer-email", autocomplete: "username", autocapitalize: "none", spellcheck: "false" }} />
+                       id="writer-email" autocomplete="username" autocapitalize="none" spellcheck="false" />
               </Field>
               <Field label="Password" required>
                 <Input type="password"
                        name="password"
                        value={writer.password}
-                       attrs={{ id: "writer-password", autocomplete: "current-password" }} />
+                       id="writer-password" autocomplete="current-password" />
               </Field>
               <div>
                 <Button type="submit" variant="primary">Sign in as the writer</Button>

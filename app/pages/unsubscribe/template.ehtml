@@ -4,7 +4,7 @@ import favicon from "#app/shared/assets/favicons/favicon.svg";
 import { Layout } from "#app/shared/templates/layout";
 import { resubscribeByToken } from "#app/shared/services/subscribers";
 import { Alert } from "@elements/ui/alert";
-import { Button } from "@elements/ui/button";
+import { Button, ButtonLink } from "@elements/ui/button";
 
 function onResubscribe(token: string, state: { back: boolean }) {
   state.back = resubscribeByToken(token);
@@ -26,13 +26,13 @@ function onResubscribe(token: string, state: { back: boolean }) {
         <div e:if={!email} class="stack">
           <h1>This link isn't valid</h1>
           <p>The unsubscribe link may be incomplete. Copy the whole link from the email, or sign in to change your email settings.</p>
-          <div><Button href="/signin">Sign in</Button></div>
+          <div><ButtonLink href="/signin">Sign in</ButtonLink></div>
         </div>
 
         <div e:elseif={state.back} class="stack">
           <h1>Welcome back</h1>
           <p>{email} will get new letters from {config.newsletter.name} again.</p>
-          <div><Button variant="primary" href="/">Go to the archive</Button></div>
+          <div><ButtonLink variant="primary" href="/">Go to the archive</ButtonLink></div>
         </div>
 
         <div e:else class="stack">

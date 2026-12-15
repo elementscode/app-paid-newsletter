@@ -97,7 +97,7 @@ async function onUpgrade(form: SubscribeState) {
     </div>
 
     <form e:else class="stack" onsubmit={() => onSubscribe(form)}>
-      <RadioGroup value={form.plan} name="plan" class="plans" attrs={{ "aria-label": "Plan" }}>
+      <RadioGroup value={form.plan} name="plan" class="plans" aria-label="Plan">
         <FieldLabel>
           <Field orientation="horizontal" reserveError={false}>
             <RadioGroupItem value="free" />
@@ -126,7 +126,7 @@ async function onUpgrade(form: SubscribeState) {
                class="subscribe-email"
                placeholder="you@example.com"
                required
-               attrs={{ "aria-label": "Email address", autocomplete: "email", autocapitalize: "none", spellcheck: "false" }} />
+               aria-label="Email address" autocomplete="email" autocapitalize="none" spellcheck="false" />
         <Button type="submit" variant="primary" loading={form.busy}>
           {form.plan === "paid" ? "Continue to payment" : "Subscribe"}
         </Button>
