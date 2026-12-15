@@ -1,8 +1,8 @@
 import { session, AuthError, ForbiddenError, db } from "@elements/app";
 
 export const WRITER_DEMO = {
-  email: "maren@letterhearth.com",
-  password: "hearth-writer",
+  email: "maren@example.com",
+  password: "demo-writer",
 };
 
 export function isWriter(): boolean {

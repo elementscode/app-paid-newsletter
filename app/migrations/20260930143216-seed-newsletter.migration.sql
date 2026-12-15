@@ -1,6 +1,6 @@
--- The writer. Sign in at /signin with maren@letterhearth.com / hearth-writer.
+-- The writer. Sign in at /signin with maren@example.com / demo-writer.
 insert into users (email, name, passwordHash) values
-  ('maren@letterhearth.com', 'Maren Holt', crypt('hearth-writer', genSalt('bf', 12)));
+  ('maren@example.com', 'Maren Holt', crypt('demo-writer', genSalt('bf', 12)));
 
 -- Five free readers.
 insert into subscribers (email, plan, createdAt) values

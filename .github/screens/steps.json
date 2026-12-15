@@ -1,7 +1,6 @@
 {
-  "base": "http://localhost:4130",
-  "out": "/Users/cmather/elements/projects/demos/_shots/paid-newsletter",
-  "debugPort": 9430,
+  "base": "http://localhost:4000",
+  "out": ".github/screens",
   "steps": [
     {
       "goto": "/signin"
@@ -11,11 +10,11 @@
     },
     {
       "type": "#writer-email",
-      "text": "maren@letterhearth.com"
+      "text": "maren@example.com"
     },
     {
       "type": "#writer-password",
-      "text": "hearth-writer"
+      "text": "demo-writer"
     },
     {
       "click": "#writer-password"
