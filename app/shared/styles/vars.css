@@ -1,18 +1,18 @@
-/* Letterhearth: ember on warm paper. The editorial theme sets the paper and
-   ink; the ember accent is the brand. */
+/* Paid Newsletter: blue on warm paper. The editorial theme sets the paper and
+   ink; the blue accent is the brand. */
 @layer tokens {
   :root {
-    --brand-50: oklch(0.975 0.014 52);
-    --brand-100: oklch(0.945 0.032 52);
-    --brand-200: oklch(0.89 0.062 50);
-    --brand-300: oklch(0.82 0.100 48);
-    --brand-400: oklch(0.72 0.140 45);
-    --brand-500: oklch(0.63 0.155 42);
-    --brand-600: oklch(0.55 0.150 40);
-    --brand-700: oklch(0.46 0.125 38);
-    --brand-800: oklch(0.37 0.095 36);
-    --brand-900: oklch(0.27 0.065 35);
-    --brand-950: oklch(0.18 0.040 35);
+    --brand-50: oklch(0.975 0.014 257);
+    --brand-100: oklch(0.945 0.032 257);
+    --brand-200: oklch(0.89 0.062 257);
+    --brand-300: oklch(0.82 0.100 257);
+    --brand-400: oklch(0.72 0.140 257);
+    --brand-500: oklch(0.63 0.155 257);
+    --brand-600: oklch(0.55 0.150 257);
+    --brand-700: oklch(0.46 0.125 257);
+    --brand-800: oklch(0.37 0.095 257);
+    --brand-900: oklch(0.27 0.065 257);
+    --brand-950: oklch(0.18 0.040 257);
     --accent: var(--brand-600);
     --accent-deep: var(--brand-700);
     --accent-soft: var(--brand-50);

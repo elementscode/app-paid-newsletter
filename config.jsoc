@@ -36,7 +36,7 @@
     address: env("ADDRESS", "127.0.0.1"),
   },
   database: {
-    name: "letterhearth",
+    name: "paid_newsletter",
     host: env("DB_HOST", "127.0.0.1"),
     port: env("DB_PORT", 5433),
     user: env("DB_USER", "postgres"),
@@ -45,7 +45,7 @@
   },
   email: {
     live: env<boolean>("EMAIL_LIVE", false),
-    from: "Letterhearth <letters@letterhearth.com>",
+    from: "Paid Newsletter <letters@example.com>",
     host: env("SMTP_HOST"),
     port: env<number>("SMTP_PORT", 587),
     user: env("SMTP_USER"),
@@ -68,7 +68,7 @@
 
   /** @browser */
   newsletter: {
-    name: "Letterhearth",
+    name: "Paid Newsletter",
     tagline: "Letters from a small kitchen: cooking, keeping a home, and the slow work of both.",
     writer: "Maren Holt",
     priceCents: 800,

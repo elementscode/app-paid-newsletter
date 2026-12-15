@@ -17,7 +17,8 @@ function onSignout() {
         <a href="/" class="site-brand row">
           <span class="site-mark">
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="M12 2c1.5 3.5 5.5 5.8 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.3-4.3 2.6-5.6.2 1.7 1 2.9 2.3 3.4C11 8.2 11.2 5 12 2Z" fill="currentColor"/>
+              <rect width="24" height="24" rx="4.5" fill="currentColor"/>
+              <path d="M9.5 6.6 L15.1 12 L9.5 17.4" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
             </svg>
           </span>
           {config.newsletter.name}

@@ -1,0 +1,81 @@
+{
+  "base": "http://localhost:4130",
+  "out": "/Users/cmather/elements/projects/demos/_shots/paid-newsletter",
+  "debugPort": 9430,
+  "steps": [
+    {
+      "goto": "/signin"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "type": "#writer-email",
+      "text": "maren@letterhearth.com"
+    },
+    {
+      "type": "#writer-password",
+      "text": "hearth-writer"
+    },
+    {
+      "click": "#writer-password"
+    },
+    {
+      "eval": "document.querySelector('#writer-password').form.querySelector('button[type=submit]').click()"
+    },
+    {
+      "wait": 2500
+    },
+    {
+      "goto": "/admin"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "subscribers"
+    },
+    {
+      "goto": "/admin/posts"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "posts"
+    },
+    {
+      "goto": "/p/what-my-grandmother-kept-in-the-pantry"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "paid-post"
+    },
+    {
+      "goto": "/"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "archive"
+    },
+    {
+      "goto": "/admin/posts"
+    },
+    {
+      "wait": 1500
+    },
+    {
+      "eval": "location.href=[...document.querySelectorAll('a')].find(a=>/\\/admin\\/posts\\/\\d+/.test(a.getAttribute('href'))).href"
+    },
+    {
+      "wait": 2000
+    },
+    {
+      "shot": "editor"
+    }
+  ]
+}

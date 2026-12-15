@@ -10,7 +10,7 @@ const EVENTS = [
   "customer.subscription.deleted",
 ] as const;
 
-const DESCRIPTION = "Registered by Letterhearth";
+const DESCRIPTION = "Registered by Paid Newsletter";
 
 let ensured = "";
 

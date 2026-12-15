@@ -1,0 +1,86 @@
+{
+  "app": "letterhearth",
+  "slug": "paid-newsletter",
+  "name": "Paid Newsletter",
+  "kind": "paid newsletter",
+  "lede": "An open source paid newsletter for a writer, with free and paid subscriptions by card, a teaser on paid posts, markdown posts the writer schedules, and an email to every subscriber. You customize the paid newsletter with your AI agent as your writing changes.",
+  "features": [
+    {
+      "title": "Free and paid plans",
+      "text": "A reader subscribes with an email address, free or paid. A paid plan is billed monthly by card through Stripe."
+    },
+    {
+      "title": "Paid post teaser",
+      "text": "A reader without a paid plan sees the opening of a paid post and a prompt to subscribe. A paid subscriber reads the post in full."
+    },
+    {
+      "title": "Markdown editor",
+      "text": "The writer types a post in markdown and sees a preview of the formatted post. The post has its own address."
+    },
+    {
+      "title": "Scheduled posts",
+      "text": "The writer saves a draft, publishes a post now, or picks a date and time. A scheduled post goes out within a minute of that time."
+    },
+    {
+      "title": "Email to subscribers",
+      "text": "Each published post is emailed to every subscriber who has email turned on. Every email has a one-click unsubscribe link."
+    },
+    {
+      "title": "Subscriber dashboard",
+      "text": "The writer sees the free and paid subscribers, the monthly revenue and a table of every subscriber with a filter by plan."
+    }
+  ],
+  "shots": [
+    {
+      "key": "subscribers",
+      "label": "Subscribers",
+      "text": "The writer's dashboard with free subscribers, paid subscribers, monthly revenue and a table of subscribers."
+    },
+    {
+      "key": "posts",
+      "label": "Posts",
+      "text": "The writer's posts with their status, access level and the number of recipients."
+    },
+    {
+      "key": "paid-post",
+      "label": "Paid post",
+      "text": "A paid post as the writer reads it, with its date, author and headings."
+    },
+    {
+      "key": "editor",
+      "label": "Post editor",
+      "text": "The markdown editor with the title, the address and a preview of the formatted post."
+    }
+  ],
+  "requests": [
+    "Add a yearly plan that costs less per month than the monthly plan.",
+    "Let readers reply to a post with a comment that only paid subscribers can see.",
+    "Send the writer an email each time someone upgrades to a paid plan."
+  ],
+  "parts": [
+    {
+      "title": "Sign-in and sessions",
+      "text": "The writer signs in with a password. A reader signs in with a link sent by email."
+    },
+    {
+      "title": "Live tables",
+      "text": "The subscriber dashboard shows each new subscriber and plan change on the writer's open screen."
+    },
+    {
+      "title": "Jobs and cron",
+      "text": "One job sends each email. A schedule publishes due posts every minute and ends complimentary plans each day."
+    },
+    {
+      "title": "Email",
+      "text": "The welcome email, the sign-in link email and the post email."
+    },
+    {
+      "title": "RPC functions",
+      "text": "The browser calls server functions directly, such as the function that starts a Stripe checkout."
+    },
+    {
+      "title": "Migrations",
+      "text": "SQL files define the tables and the sample posts and subscribers, and the build applies each file."
+    }
+  ]
+}
