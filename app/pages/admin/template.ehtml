@@ -7,9 +7,9 @@ import { AdminNav } from "#app/shared/templates/admin-nav";
 import { SubscriberRow, statsOf } from "#app/shared/services/subscribers";
 import { formatDollars } from "#app/shared/format";
 import { Badge } from "@elements/ui/badge";
-import { Button } from "@elements/ui/button";
+import { ButtonLink } from "@elements/ui/button";
 import { Card, CardContent } from "@elements/ui/card";
-import { DataTable, DataTableColumn } from "@elements/ui/data-table";
+import { DataGrid, dataTable, Column } from "@elements/ui/data-grid";
 import { ToggleGroup, ToggleGroupItem, type ChangeDetails } from "@elements/ui/toggle-group";
 
 export type Filter = "all" | "paid" | "free" | "unsubscribed";
@@ -34,7 +34,7 @@ export function filterRows(rows: SubscriberRow[], filter: Filter): SubscriberRow
   return kept.sort((a, b) => +b.createdAt - +a.createdAt);
 }
 
-const COLUMNS: DataTableColumn[] = [
+const COLUMNS: Column<SubscriberRow>[] = [
   { key: "email", header: "Email", rowHeader: true, wrap: true },
   {
     id: "plan",
@@ -93,7 +93,7 @@ function onFilter(view: { filter: Filter }, value: string, details: ChangeDetail
             <p class="eyebrow">Writer</p>
             <h1>{config.newsletter.name}</h1>
           </div>
-          <Button variant="primary" href="/admin/posts/new">New post</Button>
+          <ButtonLink variant="primary" href="/admin/posts/new">New post</ButtonLink>
         </div>
 
         <AdminNav active="subscribers" />
@@ -134,17 +134,16 @@ function onFilter(view: { filter: Filter }, value: string, details: ChangeDetail
             </ToggleGroup>
           </div>
 
-          <DataTable data={filterRows(subscribers.slice(), view.filter)}
-                     columns={COLUMNS}
-                     label="Subscribers"
-                     sorting={view.sorting}
-                     toolbar={false}
-                     footer={false}
-                     pagination={false}
-                     columnMenu={false}
-                     resizable={false}
-                     reorderable={false}
-                     emptyText="Nobody here yet." />
+          <DataGrid label="Subscribers"
+                    table={dataTable(filterRows(subscribers.slice(), view.filter), { columns: COLUMNS })}
+                    sorting={view.sorting}
+                    toolbar={false}
+                    footer={false}
+                    pagination={false}
+                    columnMenu={false}
+                    resizable={false}
+                    reorderable={false}
+                    emptyText="Nobody here yet." />
         </section>
       </div>
     </Layout>
